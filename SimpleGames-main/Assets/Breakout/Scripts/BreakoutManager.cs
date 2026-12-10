@@ -24,17 +24,12 @@ public class BreakoutManager : MonoBehaviour
         //I need to register myself as 'the' BreakoutManager
         BreakoutManager.Me = this;
 
-        //This is the code for spawning bricks. It's not very good.
-        //How could we make this spawn lots of bricks more efficiently?
-        for (float y = -1; y <= 5; y +=1f)
+        for (float y = 1; y <= 3; y += 0.5f)
         {
-            Instantiate(BrickPrefab, new Vector3(1,y , 0), Quaternion.identity);
-
-           for (float x  = -6; x <= 6; x+=2)
-         {
-            Instantiate(BrickPrefab, new Vector3(x,1 , 0), Quaternion.identity);
-
-         }
+            for (float x = -6; x <= 6; x += 2f)
+            {
+                Instantiate(BrickPrefab, new Vector3(x, y, 0), Quaternion.identity);
+            }
         }
 
     }
