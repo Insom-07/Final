@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class PlayerHP : MonoBehaviour
+{
+    public int HP = 20;
+
+    private const int MaxHP = 20;
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if (!other.gameObject.CompareTag("Hazard"))
+            return;
+
+        TakeDamage(3);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        HP = Mathf.Max(HP - damage, 0);
+        Debug.Log($"Player took {damage} damage. Health: {HP}/{MaxHP}.", this);
+    }
+}

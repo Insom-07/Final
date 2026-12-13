@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Breakout/Breakout.unity
     guid: 1717008e34f991d4bab044593abf4481
   - enabled: 1
-    path: Assets/FPS/Level-2.unity
+    path: Assets/FPS/Scenes/Level-2.unity
     guid: 171818a1766f647b9907d163ecb8fe2f
   - enabled: 1
     path: Assets/Generic Assets/You Win.unity

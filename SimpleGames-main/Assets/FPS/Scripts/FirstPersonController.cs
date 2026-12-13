@@ -11,12 +11,14 @@ public class FirstPersonController : MonoBehaviour
     public GameObject cannon;
     public Rigidbody RB;
     public Projectile3DController ProjectilePrefab;
-    
+    public GameObject CardShield;
+
     //Character stats
     public float MouseSensitivity = 3;
     public float WalkSpeed = 7;
     public float JumpPower = 7;
     public float AirHoldDuration = 5;
+    public float ShieldCooldownDuration = 8;
 
     private float airHoldTimer;
     private float airJumpCooldownTimer;
@@ -26,6 +28,9 @@ public class FirstPersonController : MonoBehaviour
     private bool airHoldActive;
     private bool airHoldUsed;
     private bool gravityBeforeAirHold;
+    private bool shieldCooldownActive;
+    private bool shieldCooldownStarted;
+    private float shieldCooldownTimer;
     
     //A list of all the solid objects I'm currently touching
     public List<GameObject> Floors;
@@ -37,6 +42,9 @@ public class FirstPersonController : MonoBehaviour
         baseJumpPower = JumpPower;
         originalEyesLocalRotation = Eyes.transform.localRotation;
         originalPlayerRotation = transform.rotation;
+
+        if (CardShield != null)
+            CardShield.SetActive(false);
 
         //Turn off my mouse and lock it to center screen
         Cursor.lockState = CursorLockMode.Locked;
@@ -120,6 +128,43 @@ public class FirstPersonController : MonoBehaviour
             
             //Plug my calculated velocity into the rigidbody
             RB.linearVelocity = move;
+        }
+
+        if (Keyboard.current != null && CardShield != null)
+        {
+            ShieldHP shieldHealth = CardShield.GetComponent<ShieldHP>();
+            bool shieldKeyPressed = Keyboard.current.eKey.wasPressedThisFrame;
+            bool shieldKeyHeld = Keyboard.current.eKey.isPressed;
+
+            if (shieldHealth != null && shieldHealth.IsBroken && !shieldCooldownStarted)
+            {
+                shieldCooldownActive = true;
+                shieldCooldownStarted = true;
+                shieldCooldownTimer = ShieldCooldownDuration;
+            }
+
+            if (shieldCooldownActive)
+            {
+                shieldCooldownTimer -= Time.deltaTime;
+                CardShield.SetActive(false);
+
+                if (shieldCooldownTimer <= 0)
+                    shieldCooldownActive = false;
+            }
+            else if (shieldKeyPressed)
+            {
+                if (shieldHealth != null)
+                {
+                    shieldHealth.ResetShield();
+                    shieldCooldownStarted = false;
+                }
+
+                CardShield.SetActive(true);
+            }
+            else if (!shieldKeyHeld)
+            {
+                CardShield.SetActive(false);
+            }
         }
 
         //If I click. . .
