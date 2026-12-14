@@ -35,11 +35,16 @@ public class Projectile3DController : MonoBehaviour
         {
             // 2. Only get the component if the tag matches
             ENEHealth_2 targetHealth = other.gameObject.GetComponent<ENEHealth_2>();
+            NPCHealth OthertargetHealth = other.gameObject.GetComponent<NPCHealth>();
 
             // 3. Safety check: make sure the script is actually attached
             if (targetHealth != null)
             {
                 targetHealth.TakeDamage(damageAmount);
+            }
+            if (OthertargetHealth != null)
+            {
+                OthertargetHealth.TakeDamage(damageAmount);
             }
         }
 

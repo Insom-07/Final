@@ -34,10 +34,13 @@ public class FirstPersonController : MonoBehaviour
     //A list of all the solid objects I'm currently touching
     public List<GameObject> Floors;
 
-    
-    
+    public bool HasDash => hasDash;
+    public bool HasDoubleJump => hasDoubleJump;
+
     void Start()
     {
+        DataManager.ApplyPlayerData(this);
+
         if (CardShield != null)
             CardShield.SetActive(false);
 
@@ -57,6 +60,7 @@ public class FirstPersonController : MonoBehaviour
         //If my mouse goes up/down my aim (but not body) go up/down
         float yRot = -mouseOffset.y * MouseSensitivity;
         cannon.transform.Rotate(yRot,0,0);
+        
 
         // Ignore a lingering floor contact while the player is moving upward.
         bool onGround = OnGround() && RB.linearVelocity.y <= 0.1f;
@@ -65,6 +69,9 @@ public class FirstPersonController : MonoBehaviour
 
         if (WalkSpeed > 0)
         {
+            if (GetComponent<LadderClimbing>().IsOnLadder)
+                return;
+
             bool jumpPressed = Keyboard.current.spaceKey.wasPressedThisFrame;
             bool dashPressed = Keyboard.current.leftShiftKey.wasPressedThisFrame;
 

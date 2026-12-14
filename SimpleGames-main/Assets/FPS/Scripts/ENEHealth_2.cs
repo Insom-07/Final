@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 public class ENEHealth_2 : MonoBehaviour
 {
     public int HP = 10;
-  public GameObject Exit;
+  public GameObject Key;
     void Start()
     {
     
@@ -25,7 +25,7 @@ public class ENEHealth_2 : MonoBehaviour
 
     private void Die()
     {
-        // Only activate the exit when this is the last active Hazard-tagged object.
+        // Only activate the key when this is the last active Hazard-tagged object.
         GameObject[] hazards = GameObject.FindGameObjectsWithTag("Hazard");
         bool anotherHazardRemains = false;
         foreach (GameObject hazard in hazards)
@@ -37,23 +37,12 @@ public class ENEHealth_2 : MonoBehaviour
             }
         }
 
-        if (!anotherHazardRemains && Exit != null)
+        if (!anotherHazardRemains && Key != null)
 
-            Exit.gameObject.SetActive(true);
+            Key.gameObject.SetActive(true);
             
         
         Destroy(gameObject); 
     }
 
-    private void OnDestroy()
-    {
-        if (Application.isPlaying && gameObject.name == "Friend")
-        {
-            foreach (Dash pickup in FindObjectsByType<Dash>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                pickup.gameObject.SetActive(true);
-
-            foreach (DoubleJump pickup in FindObjectsByType<DoubleJump>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                pickup.gameObject.SetActive(true);
-        }
-    }
 }

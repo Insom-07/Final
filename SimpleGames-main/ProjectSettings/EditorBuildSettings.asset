@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/FPS/Scenes/Level-2.unity
     guid: 171818a1766f647b9907d163ecb8fe2f
   - enabled: 1
-    path: Assets/Generic Assets/You Win.unity
+    path: Assets/FPS/Scenes/You Win.unity
     guid: 91cfb6caa580edb4aa5894a0cb132bc1
   - enabled: 1
     path: Assets/Generic Assets/You Lose.unity

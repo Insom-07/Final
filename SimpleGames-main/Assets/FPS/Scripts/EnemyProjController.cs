@@ -23,6 +23,14 @@ public class EnemyProjController : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
+        ShieldHP shield = other.collider.GetComponentInParent<ShieldHP>();
+        if (shield != null)
+        {
+            shield.TakeDamage(damageAmount);
+            Destroy(gameObject);
+            return;
+        }
+
         PlayerHP targetHealth = other.collider.GetComponentInParent<PlayerHP>();
         if (targetHealth != null)
         {

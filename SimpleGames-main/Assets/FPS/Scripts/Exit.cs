@@ -12,10 +12,15 @@ public class Exit : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (isLoadingScene || other.GetComponentInParent<FirstPersonController>() == null)
+        if (isLoadingScene)
+            return;
+
+        FirstPersonController player = other.GetComponentInParent<FirstPersonController>();
+        if (player == null)
             return;
 
         isLoadingScene = true;
+        DataManager.SavePlayerData(player);
         SceneManager.LoadScene(sceneToLoad);
     }
 }

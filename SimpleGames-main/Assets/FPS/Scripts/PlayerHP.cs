@@ -32,4 +32,10 @@ public class PlayerHP : MonoBehaviour
             }
         }
     }
+
+    public void RestoreHealth(int amount)
+    {
+        HP = Mathf.Min(HP + amount, MaxHP);
+        Debug.Log($"Player restored {amount} health. Health: {HP}/{MaxHP}.", this);
+    }
 }

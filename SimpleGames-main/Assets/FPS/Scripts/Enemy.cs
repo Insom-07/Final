@@ -8,7 +8,7 @@ public class Enemy : MonoBehaviour
     public GameObject Target;
     public Transform Weapon;
     public EnemyProjController ProjectilePrefab;
-    public float ShootInterval = 1f;
+    public float ShootInterval = 2f;
     private float shootTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

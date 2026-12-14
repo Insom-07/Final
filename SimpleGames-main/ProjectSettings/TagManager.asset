@@ -10,6 +10,7 @@ TagManager:
   - Hazard
   - Exit
   - Projectile
+  - Ladder
   layers:
   - Default
   - TransparentFX

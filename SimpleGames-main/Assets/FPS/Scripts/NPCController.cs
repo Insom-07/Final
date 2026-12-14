@@ -10,7 +10,7 @@ public class NPCController : MonoBehaviour
     
 
     //My stats
-    public float Speed = 1;
+    public float Speed = 3;
     
     //Who do I walk towards?
     public GameObject Target;
