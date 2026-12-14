@@ -13,11 +13,17 @@ public class GameManager : MonoBehaviour
     {
         gameOverScreen.SetActive(true);
         Time.timeScale = 0f; // Pause the game
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
+        FirstPersonController playerController = FindFirstObjectByType<FirstPersonController>();
+        if (playerController != null)
+            playerController.enabled = false;
     }
 
     public void RestartGame()
     {
-        Time.timeScale = 1f; // Resume the game
+        Time.timeScale = 1f; // Restart the game
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

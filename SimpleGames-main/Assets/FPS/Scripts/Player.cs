@@ -17,8 +17,15 @@ public class FirstPersonController : MonoBehaviour
     public float MouseSensitivity = 3;
     public float WalkSpeed = 7;
     public float JumpPower = 7;
+    public float DashSpeed = 18;
+    public float DashDuration = 0.2f;
     public float ShieldCooldownDuration = 8;
 
+    private bool hasDash;
+    private bool hasDoubleJump;
+    private int jumpsUsed;
+    private float dashTimer;
+    private Vector3 dashDirection;
     private bool shieldCooldownActive;
     private bool shieldCooldownStarted;
     private float shieldCooldownTimer;
@@ -52,10 +59,13 @@ public class FirstPersonController : MonoBehaviour
 
         // Ignore a lingering floor contact while the player is moving upward.
         bool onGround = OnGround() && RB.linearVelocity.y <= 0.1f;
+        if (onGround)
+            jumpsUsed = 0;
 
         if (WalkSpeed > 0)
         {
             bool jumpPressed = Keyboard.current.spaceKey.wasPressedThisFrame;
+            bool dashPressed = Keyboard.current.leftShiftKey.wasPressedThisFrame;
 
             //My temp velocity variable
             Vector3 move = Vector3.zero;
@@ -71,13 +81,30 @@ public class FirstPersonController : MonoBehaviour
                 move += transform.right;
             //I reduce my total movement to 1 and then multiply it by my speed
             move = move.normalized * WalkSpeed;
-            
-            //Jump from the ground only
-            if (JumpPower > 0 && jumpPressed && onGround)
+
+            if (hasDash && dashPressed)
+            {
+                dashDirection = move.sqrMagnitude > 0 ? move.normalized : transform.forward;
+                dashDirection.y = 0;
+                dashDirection.Normalize();
+                dashTimer = DashDuration;
+            }
+
+            if (JumpPower > 0 && jumpPressed && (onGround || (hasDoubleJump && jumpsUsed < 2)))
+            {
                 move.y = JumpPower;
+                jumpsUsed++;
+            }
             else
                 move.y = RB.linearVelocity.y;
-            
+
+            if (dashTimer > 0)
+            {
+                dashTimer = Mathf.Max(0, dashTimer - Time.deltaTime);
+                move.x = dashDirection.x * DashSpeed;
+                move.z = dashDirection.z * DashSpeed;
+            }
+
             //Plug my calculated velocity into the rigidbody
             RB.linearVelocity = move;
         }
@@ -128,6 +155,16 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
+    public void UnlockDash()
+    {
+        hasDash = true;
+    }
+
+    public void UnlockDoubleJump()
+    {
+        hasDoubleJump = true;
+    }
+
     //I count as being on the ground if I'm touching at least one solid object
     //This isn't a perfect way of doing this. Can you think of at least one way it might go wrong?
     public bool OnGround()
@@ -138,8 +175,10 @@ public class FirstPersonController : MonoBehaviour
     private void OnCollisionEnter(Collision other)
     {
         //If I touch something and it's not already in my list of things I'm touching. . .
-            //Add it to the list
-        if (!Floors.Contains(other.gameObject))
+        //Add it to the list unless it is an ability pickup.
+        if (other.gameObject.GetComponentInParent<Dash>() == null &&
+            other.gameObject.GetComponentInParent<DoubleJump>() == null &&
+            !Floors.Contains(other.gameObject))
             Floors.Add(other.gameObject);
     }
 

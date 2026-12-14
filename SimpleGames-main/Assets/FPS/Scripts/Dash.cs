@@ -2,15 +2,29 @@ using UnityEngine;
 
 public class Dash : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private bool collected;
+
+    private void OnTriggerEnter(Collider other)
     {
-        
+        Collect(other.gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnCollisionEnter(Collision other)
     {
-        
+        Collect(other.gameObject);
+    }
+
+    private void Collect(GameObject other)
+    {
+        if (collected)
+            return;
+
+        FirstPersonController player = other.GetComponentInParent<FirstPersonController>();
+        if (player == null)
+            return;
+
+        collected = true;
+        player.UnlockDash();
+        Destroy(gameObject);
     }
 }
