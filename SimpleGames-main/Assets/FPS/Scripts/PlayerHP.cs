@@ -12,6 +12,16 @@ public class PlayerHP : MonoBehaviour
             return;
 
         TakeDamage(3);
+
+        if(HP <= 0)
+        {
+            Debug.Log("Player has died.", this);
+            GameManager gameManager = FindFirstObjectByType<GameManager>();
+            if (gameManager != null)
+            {
+                gameManager.TriggerGameOver();
+            }
+        }
     }
 
     public void TakeDamage(int damage)
