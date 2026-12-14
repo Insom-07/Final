@@ -29,7 +29,8 @@ public class FirstPersonController : MonoBehaviour
     private bool shieldCooldownActive;
     private bool shieldCooldownStarted;
     private float shieldCooldownTimer;
-    
+    private Vector3 knockbackVelocity;
+
     //A list of all the solid objects I'm currently touching
     public List<GameObject> Floors;
 
@@ -90,7 +91,8 @@ public class FirstPersonController : MonoBehaviour
                 dashTimer = DashDuration;
             }
 
-            if (JumpPower > 0 && jumpPressed && (onGround || (hasDoubleJump && jumpsUsed < 2)))
+            if (JumpPower > 0 && jumpPressed &&
+                (onGround || (hasDoubleJump && jumpsUsed < 2)))
             {
                 move.y = JumpPower;
                 jumpsUsed++;
@@ -104,6 +106,9 @@ public class FirstPersonController : MonoBehaviour
                 move.x = dashDirection.x * DashSpeed;
                 move.z = dashDirection.z * DashSpeed;
             }
+
+            move += knockbackVelocity;
+            knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, 10f * Time.deltaTime);
 
             //Plug my calculated velocity into the rigidbody
             RB.linearVelocity = move;
@@ -153,6 +158,12 @@ public class FirstPersonController : MonoBehaviour
             Instantiate(ProjectilePrefab, cannon.transform.position + cannon.transform.forward,
                 cannon.transform.rotation);
         }
+    }
+
+    public void RegisterKnockback(Vector3 velocityChange)
+    {
+        velocityChange.y = 0f;
+        knockbackVelocity += velocityChange;
     }
 
     public void UnlockDash()

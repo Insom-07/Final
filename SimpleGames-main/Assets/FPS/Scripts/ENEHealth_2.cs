@@ -41,7 +41,19 @@ public class ENEHealth_2 : MonoBehaviour
 
             Exit.gameObject.SetActive(true);
             
-        // Handle death effects here (like spawning particles or playing sounds)
+        
         Destroy(gameObject); 
+    }
+
+    private void OnDestroy()
+    {
+        if (Application.isPlaying && gameObject.name == "Friend")
+        {
+            foreach (Dash pickup in FindObjectsByType<Dash>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                pickup.gameObject.SetActive(true);
+
+            foreach (DoubleJump pickup in FindObjectsByType<DoubleJump>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                pickup.gameObject.SetActive(true);
+        }
     }
 }

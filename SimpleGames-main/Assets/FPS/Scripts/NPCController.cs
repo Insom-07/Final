@@ -7,7 +7,7 @@ public class NPCController : MonoBehaviour
 {
     //My components
     public Rigidbody RB;
-    public Animator Anim;
+    
 
     //My stats
     public float Speed = 1;
@@ -17,9 +17,7 @@ public class NPCController : MonoBehaviour
 
     void Start()
     {
-        //At the start of the game I should play my walk animation
-        Anim.Play("Walking");
-        //I just walk forever, for now.
+        
     }
 
     private void Update()

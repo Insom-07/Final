@@ -4,6 +4,11 @@ public class DoubleJump : MonoBehaviour
 {
     private bool collected;
 
+    private void Start()
+    {
+        gameObject.SetActive(false);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         Collect(other.gameObject);

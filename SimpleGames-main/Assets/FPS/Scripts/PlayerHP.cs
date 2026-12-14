@@ -11,9 +11,18 @@ public class PlayerHP : MonoBehaviour
         if (!other.gameObject.CompareTag("Hazard"))
             return;
 
-        TakeDamage(3);
+        if (other.gameObject.GetComponentInParent<Spikes>() != null)
+            return;
 
-        if(HP <= 0)
+        TakeDamage(3);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        HP = Mathf.Max(HP - damage, 0);
+        Debug.Log($"Player took {damage} damage. Health: {HP}/{MaxHP}.", this);
+
+        if (HP <= 0)
         {
             Debug.Log("Player has died.", this);
             GameManager gameManager = FindFirstObjectByType<GameManager>();
@@ -22,11 +31,5 @@ public class PlayerHP : MonoBehaviour
                 gameManager.TriggerGameOver();
             }
         }
-    }
-
-    public void TakeDamage(int damage)
-    {
-        HP = Mathf.Max(HP - damage, 0);
-        Debug.Log($"Player took {damage} damage. Health: {HP}/{MaxHP}.", this);
     }
 }

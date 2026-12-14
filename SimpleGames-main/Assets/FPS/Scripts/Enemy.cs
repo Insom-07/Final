@@ -7,15 +7,21 @@ public class Enemy : MonoBehaviour
 {
     public GameObject Target;
     public Transform Weapon;
-    public Projectile3DController ProjectilePrefab;
+    public EnemyProjController ProjectilePrefab;
     public float ShootInterval = 1f;
-    public Rigidbody RB;
     private float shootTimer;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         shootTimer = ShootInterval;
+
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.constraints = RigidbodyConstraints.FreezeAll;
+        }
     }
 
     // Update is called once per frame

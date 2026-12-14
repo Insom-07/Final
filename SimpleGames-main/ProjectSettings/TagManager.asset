@@ -9,6 +9,7 @@ TagManager:
   - HWall
   - Hazard
   - Exit
+  - Projectile
   layers:
   - Default
   - TransparentFX
