@@ -17,17 +17,8 @@ public class FirstPersonController : MonoBehaviour
     public float MouseSensitivity = 3;
     public float WalkSpeed = 7;
     public float JumpPower = 7;
-    public float AirHoldDuration = 5;
     public float ShieldCooldownDuration = 8;
 
-    private float airHoldTimer;
-    private float airJumpCooldownTimer;
-    private float baseJumpPower;
-    private Quaternion originalEyesLocalRotation;
-    private Quaternion originalPlayerRotation;
-    private bool airHoldActive;
-    private bool airHoldUsed;
-    private bool gravityBeforeAirHold;
     private bool shieldCooldownActive;
     private bool shieldCooldownStarted;
     private float shieldCooldownTimer;
@@ -39,10 +30,6 @@ public class FirstPersonController : MonoBehaviour
     
     void Start()
     {
-        baseJumpPower = JumpPower;
-        originalEyesLocalRotation = Eyes.transform.localRotation;
-        originalPlayerRotation = transform.rotation;
-
         if (CardShield != null)
             CardShield.SetActive(false);
 
@@ -63,26 +50,8 @@ public class FirstPersonController : MonoBehaviour
         float yRot = -mouseOffset.y * MouseSensitivity;
         cannon.transform.Rotate(yRot,0,0);
 
-        //Hover code
         // Ignore a lingering floor contact while the player is moving upward.
         bool onGround = OnGround() && RB.linearVelocity.y <= 0.1f;
-        if (airJumpCooldownTimer > 0)
-            airJumpCooldownTimer -= Time.deltaTime;
-        
-        if (onGround)
-        {
-            airHoldUsed = false;
-            JumpPower = baseJumpPower;
-            if (airHoldActive)
-                EndAirHold();
-        }
-
-        if (airHoldActive)
-        {
-            airHoldTimer -= Time.deltaTime;
-            if (airHoldTimer <= 0)
-                EndAirHold();
-        }
 
         if (WalkSpeed > 0)
         {
@@ -103,27 +72,10 @@ public class FirstPersonController : MonoBehaviour
             //I reduce my total movement to 1 and then multiply it by my speed
             move = move.normalized * WalkSpeed;
             
-            //Jump from the ground, or use a boosted midair jump and hover
+            //Jump from the ground only
             if (JumpPower > 0 && jumpPressed && onGround)
                 move.y = JumpPower;
-            else if (JumpPower > 0 && jumpPressed && !onGround && !airHoldUsed && airJumpCooldownTimer <= 0)
-            {
-                Debug.Log("Air jump!");
-                airHoldUsed = true;
-                airHoldActive = true;
-                airHoldTimer = AirHoldDuration;
-                airJumpCooldownTimer = 10;
-                gravityBeforeAirHold = RB.useGravity;
-                RB.useGravity = false;
-                JumpPower = baseJumpPower + 5;
-                move.y = JumpPower;
-                Eyes.transform.localRotation = Quaternion.Euler(15,0,0);
-                transform.Rotate(15,0,0);
-            }
-
-            if (airHoldActive && !jumpPressed)
-                move.y = 0;
-            else if (!(JumpPower > 0 && jumpPressed && onGround))
+            else
                 move.y = RB.linearVelocity.y;
             
             //Plug my calculated velocity into the rigidbody
@@ -174,15 +126,6 @@ public class FirstPersonController : MonoBehaviour
             Instantiate(ProjectilePrefab, cannon.transform.position + cannon.transform.forward,
                 cannon.transform.rotation);
         }
-    }
-
-    private void EndAirHold()
-    {
-        Debug.Log("Air hold ended");
-        airHoldActive = false;
-        RB.useGravity = gravityBeforeAirHold;
-        Eyes.transform.localRotation = originalEyesLocalRotation;
-        transform.rotation = originalPlayerRotation;
     }
 
     //I count as being on the ground if I'm touching at least one solid object
